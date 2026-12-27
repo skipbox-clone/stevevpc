@@ -1,0 +1,94 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: "Public Subnet ap-southeasr-1 Steve UAT VPC"
+Resources:
+  steveuatvpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: '10.0.0.0/16'
+      EnableDnsHostnames: true
+      EnableDnsSupport: true
+      InstanceTenancy: default
+      Tags:
+        - Key: Name
+          Value: steve-uat-vpc
+  publicSubnet1: #private subnet 1
+    Type: AWS::EC2::Subnet
+    Properties:
+      AvailabilityZone: 'ap-southeast-1a'
+      CidrBlock: '10.0.0.0/20'
+      MapPublicIpOnLaunch: false
+      Tags: 
+        - Key: 'Name'
+          Value: 'stevesubnet1'
+      VpcId: !Ref steveuatvpc
+  publicSubnet2: #private subnet 2
+    Type: AWS::EC2::Subnet
+    Properties:
+      AvailabilityZone: 'ap-southeast-1b'
+      CidrBlock: '10.0.16.0/20'
+      MapPublicIpOnLaunch: false
+      Tags: 
+        - Key: 'Name'
+          Value: 'stevesubnet2'
+      VpcId: !Ref steveuatvpc
+  publicSubnet3: #private subnet 3
+    Type: AWS::EC2::Subnet
+    Properties:
+      AvailabilityZone: 'ap-southeast-1c'
+      CidrBlock: '10.0.32.0/20'
+      MapPublicIpOnLaunch: false
+      Tags: 
+        - Key: 'Name'
+          Value: 'stevesubnet3'
+      VpcId: !Ref steveuatvpc
+  publicSubnet4: #private subnet 4
+    Type: AWS::EC2::Subnet
+    Properties:
+      AvailabilityZone: 'ap-southeast-1c'
+      CidrBlock: '10.0.48.0/20'
+      MapPublicIpOnLaunch: false
+      Tags: 
+        - Key: 'Name'
+          Value: 'stevesubnet4'
+      VpcId: !Ref steveuatvpc
+  publicSubnet5: #private subnet 5
+    Type: AWS::EC2::Subnet
+    Properties:
+      AvailabilityZone: 'ap-southeast-1b'
+      CidrBlock: '10.0.64.0/20'
+      MapPublicIpOnLaunch: false
+      Tags: 
+        - Key: 'Name'
+          Value: 'stevesubnet5'
+      VpcId: !Ref steveuatvpc
+  publicSubnet6: #private subnet 6
+    Type: AWS::EC2::Subnet
+    Properties:
+      AvailabilityZone: 'ap-southeast-1a'
+      CidrBlock: '10.0.80.0/20'
+      MapPublicIpOnLaunch: false
+      Tags: 
+        - Key: 'Name'
+          Value: 'stevesubnet6'
+      VpcId: !Ref steveuatvpc
+  steveIGW: 
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags: 
+        - Key: "Name"
+          Value: "steveIGW"
+  VPCGatewayAttachmentVPCGateway:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      InternetGatewayId: 
+        !Ref steveIGW
+      VpcId: 
+        !Ref steveuatvpc
+  defaultRoute:
+    Type: AWS::EC2::Route
+    Properties:
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId:
+        !Ref steveIGW
+      RouteTableId: 'rtb-0df72f1dc4dd3dad5'
+
